@@ -1,0 +1,95 @@
+/* ==========================================================
+   Skills por categorías
+   ========================================================== */
+
+.skills-rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.skill-grupo {
+    padding: 30px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.skill-grupo:hover {
+    transform: translateY(-5px);
+    border-color: var(--acento-borde);
+}
+
+.skill-grupo h3 {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    color: var(--texto);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--borde);
+}
+
+.skill-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+}
+
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 17px;
+    background: var(--superficie-alta);
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+    color: var(--texto-suave);
+    font-size: 14.5px;
+    transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.skill-chip:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+    background: var(--acento-suave);
+    border-color: var(--acento-borde);
+}
+
+.skill-chip .icon {
+    width: 19px;
+    height: 19px;
+    color: var(--acento);
+}
+
+/* ==========================================================
+   Tablet
+   ========================================================== */
+
+@media (max-width: 1024px) {
+    .skill-grupo {
+        padding: 24px;
+    }
+}
+
+/* ==========================================================
+   Móvil
+   ========================================================== */
+
+@media (max-width: 640px) {
+    .skills-rejilla {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-grupo {
+        padding: 22px 20px;
+    }
+
+    .skill-chip {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}

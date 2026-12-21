@@ -1,0 +1,22 @@
+/* ==========================================================
+   Capa de fondo de seda
+   ----------------------------------------------------------
+   z-index 0: siempre por debajo del contenido.
+   pointer-events: none: el canvas jamás intercepta el ratón,
+   la interacción se gestiona desde window en el componente.
+   ========================================================== */
+
+.silk-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #050505;
+    pointer-events: none;
+}
+
+.silk-background canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}

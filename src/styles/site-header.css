@@ -1,0 +1,374 @@
+/* ==========================================================
+   Cabecera fija del sitio
+   ----------------------------------------------------------
+   · Posición fija en todas las páginas.
+   · Al hacer scroll adquiere fondo translúcido con desenfoque.
+   · "Sobre mí" despliega un submenú (Educación, Experiencia,
+     Skills) al pasar el ratón o al enfocarlo con el teclado.
+   · Por debajo de 900px la navegación pasa a hamburguesa.
+   ========================================================== */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: var(--cabecera-alto);
+    padding: 17px 48px;
+    border-bottom: 1px solid transparent;
+    transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* La cabecera es fixed: nada de filtros ni transformaciones que
+   la conviertan en contenedor de otros elementos fixed (men� m�vil). */
+
+.site-header--fijada {
+    background: rgba(5, 5, 5, 0.86);
+    border-bottom-color: var(--borde);
+}
+
+/* Logo / nombre */
+
+.site-logo {
+    position: relative;
+    z-index: 1;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    text-decoration: none;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.site-logo span {
+    color: var(--acento);
+    font-weight: 400;
+}
+
+/* ---------- Navegación de escritorio ---------- */
+
+.site-nav {
+    position: relative;
+    z-index: 1;
+}
+
+.site-nav-lista {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+}
+
+.site-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    color: #b4b4b4;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+
+.site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--acento);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.35s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+    color: #ffffff;
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+/* Flecha del desplegable */
+
+.nav-flecha {
+    width: 7px;
+    height: 7px;
+    margin-left: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.25s ease;
+}
+
+.nav-item--desplegable > a[aria-expanded="true"] .nav-flecha {
+    transform: translateY(1px) rotate(225deg);
+}
+
+/* Submenú "Sobre mí" */
+
+.nav-desplegable {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 50%;
+    min-width: 214px;
+    padding: 10px;
+    list-style: none;
+    background: rgba(12, 12, 14, 0.97);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.nav-desplegable::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: rgba(12, 12, 14, 0.97);
+    border-left: 1px solid var(--borde);
+    border-top: 1px solid var(--borde);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.nav-desplegable--abierto {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.nav-desplegable a {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 15px;
+    color: var(--texto-suave);
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.nav-desplegable a::after {
+    display: none;
+}
+
+.nav-desplegable a:hover,
+.nav-desplegable a:focus-visible {
+    background: var(--acento-suave);
+    color: #ffffff;
+}
+
+/* ---------- Botón hamburguesa ---------- */
+
+.nav-toggle {
+    position: relative;
+    z-index: 1;
+    display: none;
+    align-items: center;
+    gap: 11px;
+    padding: 8px;
+    background: none;
+    border: 0;
+    color: var(--texto);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.nav-toggle-caja {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 24px;
+}
+
+.nav-toggle-caja span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle--abierto .nav-toggle-caja span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle--abierto .nav-toggle-caja span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle--abierto .nav-toggle-caja span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-toggle-texto {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* ---------- Menú móvil ---------- */
+
+.menu-movil {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+    padding: calc(var(--cabecera-alto) + 26px) 24px 36px;
+    background: rgba(5, 5, 5, 0.97);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    overflow-y: auto;
+}
+
+.menu-movil--abierto {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.menu-movil-lista,
+.menu-movil-sublista {
+    list-style: none;
+}
+
+.menu-movil-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-movil-lista > li > a {
+    display: block;
+    padding: 15px 4px;
+    font-size: 25px;
+    letter-spacing: -0.02em;
+    color: var(--texto);
+    text-decoration: none;
+    border-bottom: 1px solid var(--borde);
+    transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.menu-movil-lista > li > a:hover,
+.menu-movil-lista > li > a:focus-visible {
+    color: var(--acento);
+    padding-left: 10px;
+}
+
+.menu-movil-bloque {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.menu-movil-titulo {
+    display: block;
+    padding: 15px 4px 8px;
+    font-size: 25px;
+    letter-spacing: -0.02em;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.menu-movil-sublista {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 0 8px 16px;
+    border-left: 1px solid var(--acento-borde);
+    margin-left: 6px;
+}
+
+.menu-movil-sublista a {
+    display: block;
+    padding: 9px 12px;
+    font-size: 16px;
+    color: var(--texto-suave);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.menu-movil-sublista a:hover,
+.menu-movil-sublista a:focus-visible {
+    color: var(--acento);
+}
+
+.menu-movil-cv {
+    align-self: flex-start;
+    font-size: 15px;
+}
+
+/* ==========================================================
+   Tablet
+   ========================================================== */
+
+@media (max-width: 1024px) {
+    .site-header {
+        padding: 15px 32px;
+    }
+
+    .site-nav-lista {
+        gap: 26px;
+    }
+}
+
+/* ==========================================================
+   Móvil: navegación en hamburguesa
+   ========================================================== */
+
+@media (max-width: 900px) {
+    .site-nav {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        padding: 13px 22px;
+    }
+
+    .site-logo {
+        font-size: 19px;
+    }
+
+    .menu-movil {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .menu-movil-lista > li > a,
+    .menu-movil-titulo {
+        font-size: 22px;
+    }
+}

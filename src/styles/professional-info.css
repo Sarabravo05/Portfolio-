@@ -1,0 +1,99 @@
+/* ==========================================================
+   Información profesional
+   ========================================================== */
+
+.perfil-lista {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    list-style: none;
+}
+
+.perfil-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 26px 24px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    transition: transform 0.35s ease, border-color 0.35s ease,
+        background 0.35s ease;
+}
+
+.perfil-tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: var(--acento-borde);
+}
+
+.perfil-icono {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--acento-suave);
+    color: var(--acento);
+    font-size: 21px;
+}
+
+.perfil-tarjeta h3 {
+    margin-bottom: 8px;
+    color: var(--texto-tenue);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.perfil-tarjeta p {
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Disponibilidad: detalle destacado en rosa */
+
+.perfil-tarjeta--activo {
+    background: linear-gradient(
+        180deg,
+        rgba(196, 139, 159, 0.12) 0%,
+        rgba(196, 139, 159, 0.02) 100%
+    );
+    border-color: var(--acento-borde);
+}
+
+.perfil-tarjeta--activo .perfil-icono {
+    background: var(--acento);
+    color: #170f12;
+}
+
+.perfil-tarjeta--activo p {
+    color: var(--acento-claro);
+}
+
+/* ==========================================================
+   Tablet
+   ========================================================== */
+
+@media (max-width: 1024px) {
+    .perfil-lista {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================
+   Móvil
+   ========================================================== */
+
+@media (max-width: 640px) {
+    .perfil-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-tarjeta {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 22px 20px;
+    }
+}

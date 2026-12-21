@@ -1,0 +1,90 @@
+/* ==========================================================
+   Barra marquee de tecnologías
+   ----------------------------------------------------------
+   El carrusel se desplaza un -50% (dos grupos idénticos),
+   así que el reinculo es invisible: no hay saltos.
+   ========================================================== */
+
+.marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 6px 0;
+    /* Bordes difuminados para que la barra no corte en seco */
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 8%,
+        #000 92%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 8%,
+        #000 92%,
+        transparent 100%
+    );
+}
+
+.marquee-pista {
+    display: flex;
+    width: max-content;
+    animation-name: marquee-deslizar;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+}
+
+@keyframes marquee-deslizar {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-grupo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    /* La separación entre grupos debe coincidir con el gap interno */
+    padding-right: 16px;
+    list-style: none;
+}
+
+.marquee-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 24px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--texto-suave);
+    font-size: 15px;
+    white-space: nowrap;
+    transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.marquee-chip:hover {
+    color: #ffffff;
+    background: var(--acento-suave);
+    border-color: var(--acento-borde);
+}
+
+.marquee-chip .icon {
+    width: 20px;
+    height: 20px;
+    color: var(--acento);
+}
+
+/* Sin movimiento si el usuario lo pide */
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-pista {
+        animation: none;
+        transform: none;
+    }
+}

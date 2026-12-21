@@ -1,0 +1,11 @@
+/* ==========================================================
+   Sección de tecnologías
+   ========================================================== */
+
+.tecnologias {
+    overflow: hidden;
+}
+
+.tecnologias .seccion-titular {
+    margin-bottom: 44px;
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>test scroll</title></head>
+<body style="margin:0;background:#101014;height:4000px;font-family:sans-serif">
+  <h1 style="color:#fff;padding:40px">ARRIBA</h1>
+  <div id="marca" style="position:absolute;top:2400px;left:40px;color:#0f0;font-size:64px;font-weight:bold">CONTENIDO A 2400px</div>
+  <script>
+    window.addEventListener("load", function () {
+      var el = document.getElementById("marca");
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+      document.title = "scrollY=" + Math.round(window.scrollY);
+    });
+  </script>
+</body>
+</html>

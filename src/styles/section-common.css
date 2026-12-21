@@ -1,0 +1,112 @@
+/* ==========================================================
+   Base común de las secciones
+   ========================================================== */
+
+.contenedor {
+    width: min(100% - 48px, var(--ancho));
+    margin-inline: auto;
+}
+
+.seccion {
+    position: relative;
+    padding: var(--seccion-padding) 0;
+    /* El header fijo no tapa el inicio de la sección */
+    scroll-margin-top: calc(var(--cabecera-alto) + 10px);
+    background: var(--fondo);
+    border-top: 1px solid var(--borde);
+}
+
+/* ---------- Titular ---------- */
+
+.seccion-titular {
+    max-width: 660px;
+    margin-bottom: 54px;
+}
+
+.seccion-etiqueta {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--acento);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.seccion-titular h2 {
+    color: var(--texto);
+    font-size: clamp(32px, 4.4vw, 50px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+.seccion-descripcion {
+    margin-top: 18px;
+    color: var(--texto-suave);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+/* ==========================================================
+   Revelado de elementos al entrar en pantalla
+   ========================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal--visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Sin animación: todo visible desde el principio */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   Tablet
+   ========================================================== */
+
+@media (max-width: 1024px) {
+    :root {
+        --seccion-padding: 88px;
+    }
+
+    .seccion-titular {
+        margin-bottom: 44px;
+    }
+}
+
+/* ==========================================================
+   Móvil
+   ========================================================== */
+
+@media (max-width: 640px) {
+    :root {
+        --seccion-padding: 72px;
+        --cabecera-alto: 66px;
+    }
+
+    .contenedor {
+        width: min(100% - 36px, var(--ancho));
+    }
+
+    .seccion-titular {
+        margin-bottom: 36px;
+    }
+
+    .seccion-descripcion {
+        font-size: 16px;
+    }
+}

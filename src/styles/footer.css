@@ -1,0 +1,120 @@
+/* ==========================================================
+   Pie de página
+   ========================================================== */
+
+.site-footer {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 44px;
+    width: min(100% - 48px, var(--ancho));
+    margin-inline: auto;
+    padding: 74px 0 34px;
+    background: var(--fondo);
+    border-top: 1px solid var(--borde);
+}
+
+.site-footer h2 {
+    margin-bottom: 18px;
+    color: var(--texto-tenue);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.site-footer-logo {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--texto);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    text-decoration: none;
+}
+
+.site-footer-logo span {
+    color: var(--acento);
+    font-weight: 400;
+}
+
+.site-footer-crear p {
+    max-width: 38ch;
+    color: var(--texto-suave);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.75;
+}
+
+.site-footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    list-style: none;
+}
+
+.site-footer-nav a,
+.site-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--texto-suave);
+    font-size: 15px;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.site-footer-nav a:hover,
+.site-footer-nav a:focus-visible,
+.site-footer-social a:hover,
+.site-footer-social a:focus-visible {
+    color: var(--acento);
+    transform: translateX(4px);
+}
+
+.site-footer-social .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--acento);
+}
+
+.site-footer-social .icon-mini {
+    width: 13px;
+    height: 13px;
+    color: var(--texto-tenue);
+}
+
+.site-footer-copy {
+    grid-column: 1 / -1;
+    padding-top: 28px;
+    border-top: 1px solid var(--borde);
+    color: var(--texto-tenue);
+    font-size: 14px;
+}
+
+/* ==========================================================
+   Tablet
+   ========================================================== */
+
+@media (max-width: 1024px) {
+    .site-footer {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+
+    .site-footer-crear {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ==========================================================
+   Móvil
+   ========================================================== */
+
+@media (max-width: 640px) {
+    .site-footer {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        width: min(100% - 36px, var(--ancho));
+        padding-top: 56px;
+    }
+}
